@@ -76,7 +76,28 @@ function verify() {
     if (ip == badIP) {
         window.location.replace("Defense_L3.html")
     } else {
-        document.getElementById('fail').innerHTML = 'Wrong IP!'
+        document.getElementById('scare').style.display = ""
+        document.getElementById('scare').style.top = "50%"
+        document.getElementById('scare').style.left = "50%"
+        document.getElementById('scare').style.transform = 'translate(-50%, -47%)'
+        document.getElementById('scareimg').src="image0.png"
+
+        setTimeout(() => {
+            document.getElementById('scareimg').src = "image1.png"
+        }, 1000)
+        setTimeout(() => {
+            document.getElementById('scareimg').src = "image2.png"
+        }, 2000)
+        setTimeout(() => {
+            document.getElementById('scareimg').src = "image3.png"
+        }, 3000)
+        setTimeout(() => {
+            document.getElementById('scare').style.display = "none"
+        }, 4000)
+        
+        
+        
+
     }
 }
 pusher()
@@ -94,4 +115,4 @@ setTimeout(() => {
 
 }, 40000);
 
-new br
+
