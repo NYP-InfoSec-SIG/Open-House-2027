@@ -77,11 +77,12 @@ function verify() {
     let ans = document.getElementById('badprocess').value
     if (ans.toUpperCase() == document.getElementById('1').children[1].innerHTML.toUpperCase()) {
         window.location.replace("Defense_End.html")
-    } else {
+    } else if(['PROCESSVIEWER.EXE','SIEMSIMPLIFIED.EXE','SVCHOST.EXE'].includes(ans.toUpperCase())){
         document.getElementById('scare').style.display = ""
+        document.getElementById('main').style.display="none"
         document.getElementById('scare').style.top = "50%"
         document.getElementById('scare').style.left = "50%"
-        document.getElementById('scare').style.transform = 'translate(-50%, -57%)'
+        document.getElementById('scare').style.transform = 'translate(-50%, -8%)'
         document.getElementById('scareimg').src = "image4.png"
 
         setTimeout(() => {
@@ -95,8 +96,14 @@ function verify() {
         }, 3000)
         setTimeout(() => {
             document.getElementById('scare').style.display = "none"
+            document.getElementById('main').style.display = ""
         }, 4000)
 
+    }else if(ans == ''){
+        document.getElementById("fail").innerHTML = "ERROR: NO PROCESS TARGETTED"
+    }else{
+        document.getElementById("fail").innerHTML = "ERROR: PROCESS NOT FOUND"
+        console.log(ans.toUpperCase())
     }
 }
 
