@@ -16,12 +16,12 @@
 
             var username = document.getElementById("username").value;
             var password = document.getElementById("password").value;
-            console.log(username == "administrator" && password == "nYp0H27")
             if ((username == "administrator") && (password == "nYp0H27")) {
                 window.location.replace("Attack_Hidden.html");
-            }
-            else {
-                document.getElementById('fail').innerHTML = "Wrong Username or Password, please try again";
+            }else if(username == '' || password == ''){
+                document.getElementById('fail').innerHTML = "Username and Password must be filled";
+            }else {
+                document.getElementById('fail').innerHTML = "Wrong Username or Password";
             }
         }
         setInterval(() => {
@@ -63,11 +63,12 @@
                     <div class="form-group">
                         <input type="button" value="Log In" onclick="verify()">
                     </div>
+                    <p id="fail"><br><br></p>
                 </div>
             </div>
         </div>
 
-        <p id="fail"></p>
+        
         <!-- end of fake website -->
 
         <p id="hint"></p>

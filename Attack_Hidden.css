@@ -114,6 +114,10 @@
     width: 175px;
     margin-right: -40px;
     margin-left: -40px;
+    z-index: -1;
+}
+.planets img#Uranus {
+    z-index:100
 }
 
 /* The hidden fact paragraphs only exist so the JS can copy their text */
