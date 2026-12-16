@@ -75,7 +75,11 @@ function verify() {
     var ip = document.getElementById('IP').value
     if (ip == badIP) {
         window.location.replace("Defense_L3.html")
-    } else {
+    } else if(ip==''){
+        document.getElementById('fail').innerHTML = "ERROR: NO IP INPUTTED"
+    } else if(/^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/.test(ip) == false ){
+        document.getElementById('fail').innerHTML = "ERROR: INVALID IP ADDRESS"
+    }else {
         document.getElementById('scare').style.display = ""
         document.getElementById('scare').style.top = "50%"
         document.getElementById('scare').style.left = "50%"
